@@ -1,0 +1,93 @@
+﻿@page "/Register"
+@using System.ComponentModel.DataAnnotations
+@using System.Net.Http.Json
+@using MyMedia.Shared.Data.DTO.AutenticacaoDTO
+
+@inject IHttpClientFactory ClientFactory
+@inject NavigationManager Nav
+
+
+<PageTitle>Register</PageTitle>
+
+<EditForm Model="Input" OnValidSubmit="RegisterUser">
+    <DataAnnotationsValidator />
+
+    <ValidationSummary class="text-danger" />
+
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="Input.Email" class="form-control" />
+        <label>Email</label>
+        <ValidationMessage For="() => Input.Email" />
+    </div>
+
+    <div class="form-floating mb-3">
+        <InputText @bind-Value="Input.Nome" class="form-control" />
+        <label>Nome</label>
+        <ValidationMessage For="() => Input.Nome" />
+    </div>
+
+    <div class="form-floating mb-3">
+        <InputText type="password" @bind-Value="Input.Password" class="form-control" />
+        <label>Password</label>
+        <ValidationMessage For="() => Input.Password" />
+    </div>
+
+    <div class="form-floating mb-3">
+        <InputText type="password" @bind-Value="Input.ConfirmPassword" class="form-control" />
+        <label>Confirm Password</label>
+        <ValidationMessage For="() => Input.ConfirmPassword" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Register</button>
+</EditForm>
+
+@code{
+    private InputModel Input = new();
+    private string? errorMessage;
+
+    HttpClient Http => ClientFactory.CreateClient("api");
+
+    private async Task RegisterUser()
+    {
+        errorMessage = null;
+
+        var response = await Http.PostAsJsonAsync(
+            "api/auth/register",
+            new { Input.Email, Input.Nome, Input.Password });
+
+        if (!response.IsSuccessStatusCode)
+        {
+            errorMessage = "Erro ao registar utilizador.";
+            return;
+        }
+
+        var result = await response.Content.ReadFromJsonAsync<AuthResponseDTO>();
+
+        if (result == null || !result.Success)
+        {
+            errorMessage = "Utilizador já registado ou dados inválidos.";
+            return;
+        }
+
+        Nav.NavigateTo("/login");
+    }
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Email obrigatório")]
+        [EmailAddress(ErrorMessage = "Email inválido")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Nome obrigatório")]
+        public string Nome { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Password obrigatória")]
+        [StringLength(100, MinimumLength = 6,
+            ErrorMessage = "A password deve ter pelo menos 6 caracteres")]
+        public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Confirmação obrigatória")]
+        [Compare(nameof(Password),
+            ErrorMessage = "As passwords não coincidem")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

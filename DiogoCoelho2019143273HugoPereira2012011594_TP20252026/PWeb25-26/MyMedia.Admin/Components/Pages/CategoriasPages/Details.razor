@@ -1,0 +1,190 @@
+﻿@page "/categoria/{CategoriaID:int}"
+@using MyMedia.Admin.Interfaces
+
+@using MyMedia.Shared.Data.DTO.ProdutoDTO
+
+
+@inject IProdutoService ProdutoService
+@inject ICarrinhoService Carrinho
+@inject NavigationManager NavigationManager
+<link rel="stylesheet" href="/CSS/details.css" />
+<PageTitle>Details</PageTitle>
+
+
+@if (produtos.Count == 0)
+{
+    <p class="text-muted">Sem produtos nesta categoria.</p>
+}
+else
+{
+    
+    <h3>Produtos</h3>
+    <div>
+        <button class="btn btn-sm btn-success me-1 m-3" @onclick="ToggleFiltros">Filtros</button>
+    </div>
+    <!-- FILTROS -->
+    @if (expandedFiltros == 1)
+    {
+        <div class="card mb-3 p-3 shadow-sm">
+            <div class="row g-2 align-items-end">
+
+                <div class="col-md-3">
+                    <label class="form-label">Pesquisar</label>
+                    <InputText class="form-control"
+                               Value="@filtroNome"
+                               ValueChanged="OnFiltroNomeChanged"
+                               ValueExpression="() => filtroNome"
+                               placeholder="Nome do produto" />
+
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Preço mínimo</label>
+                    <InputNumber class="form-control" @bind-Value="precoMin" />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Preço máximo</label>
+                    <InputNumber class="form-control" @bind-Value="precoMax" />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Ordenar por</label>
+                    <InputSelect class="form-control" @bind-Value="ordenacao">
+                        <option value="">--</option>
+                        <option value="nomeAsc">Nome A–Z</option>
+                        <option value="nomeDesc">Nome Z–A</option>
+                        <option value="precoAsc">Preço ↑</option>
+                        <option value="precoDesc">Preço ↓</option>
+                        <option value="stockAsc">Stock ↑</option>
+                        <option value="stockDesc">Stock ↓</option>
+                    </InputSelect>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="form-check mt-4">
+                        <InputCheckbox class="form-check-input" @bind-Value="soComStock" />
+                        <label class="form-check-label">
+                            Só com stock
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+    <div class="row">
+        @foreach (var p in ProdutosFiltrados)
+        {
+            @if (p.Ativo)
+            {
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 carta-container" @onclick="() => verDetalhesProduto(p.Id)">
+                        @if (p.Stock > 0 && p.Stock < 4)
+                        {
+                            <div class="poucas-unidades">Poucas Unidades</div>
+                        }
+                        @if (p.Stock < 1)
+                        {
+                            <div class="out-of-stock">Sem Stock</div>
+                        }
+                        <img src="@GetImageSrc(p.Imagem)"
+                             class="card-img-top produto-imagem" style="height:150px; object-fit:contain;" />
+
+                        <div class="card-body d-flex flex-column">
+                            <strong class="card-title">@p.Nome</strong>
+                            <p class="card-text descricao-produto">@p.Descricao</p>
+                            <p class="card-text">Unidades disponíveis: <strong>@p.Stock</strong></p>
+                            <p class="card-text text-end">@p.PrecoFinal €</p>
+                            <button class="btn btn-sm @(p.Stock < 1 ? "btn-warning" : "btn-success") mt-auto"
+                                    @onclick:stopPropagation="true"
+                                    @onclick="() => AdicionarAoCarrinho(p)"
+                                    disabled="@(p.Stock < 1)">
+                                @(p.Stock < 1 ? "Sem Stock" : "Adicionar ao carrinho")
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+}
+
+@code {
+    List<ProdutoDTO> produtos = new();
+    [Parameter] public int CategoriaID { get; set; }
+    string filtroNome = "";
+    decimal? precoMin;
+    decimal? precoMax;
+    bool soComStock = false;
+    string ordenacao = "";
+    int expandedFiltros = 0;
+    IEnumerable<ProdutoDTO> ProdutosFiltrados
+    {
+        get
+        {
+            IEnumerable<ProdutoDTO> query = produtos;
+
+            if (!string.IsNullOrWhiteSpace(filtroNome))
+                query = query.Where(p =>
+                    p.Nome.Contains(filtroNome, StringComparison.OrdinalIgnoreCase));
+
+            if (precoMin.HasValue)
+                query = query.Where(p => p.PrecoBase >= precoMin.Value);
+
+            if (precoMax.HasValue)
+                query = query.Where(p => p.PrecoBase <= precoMax.Value);
+
+            if (soComStock)
+                query = query.Where(p => p.Stock > 0);
+
+            query = ordenacao switch
+            {
+                "nomeAsc" => query.OrderBy(p => p.Nome),
+                "nomeDesc" => query.OrderByDescending(p => p.Nome),
+                "precoAsc" => query.OrderBy(p => p.PrecoBase),
+                "precoDesc" => query.OrderByDescending(p => p.PrecoBase),
+                "stockAsc" => query.OrderBy(p => p.Stock),
+                "stockDesc" => query.OrderByDescending(p => p.Stock),
+                _ => query
+            };
+
+            return query;
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await CarregarCategoria();
+    }
+
+    private async Task CarregarCategoria()
+    {
+        produtos = await ProdutoService.GetByCategoria(CategoriaID);
+    }
+    private async Task verDetalhesProduto(int produtoID)
+    {
+        NavigationManager.NavigateTo($"/produto/{produtoID}");
+    }
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0)
+            return null; // ou devolve URL de um ícone padrão
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+    void AdicionarAoCarrinho(ProdutoDTO produto)
+    {
+        Carrinho.Adicionar(produto);
+    }
+    void OnFiltroNomeChanged(string valor)
+    {
+        filtroNome = valor;
+    }
+    private async Task ToggleFiltros()
+    {
+        if (expandedFiltros == 0)
+            expandedFiltros = 1;
+        else
+            expandedFiltros = 0;
+    }
+}

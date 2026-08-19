@@ -1,0 +1,36 @@
+﻿.image-container {
+    position: relative;
+    display: inline-block;
+
+}
+.out-of-stock-produto {
+    position: absolute;
+    top: 32px;
+    left:-4px;
+    width: 100px;
+    padding: 6px 0;
+    background-color: rgb(203, 40, 54);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transform: rotate(-45deg);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.poucas-unidades-produto {
+    position: absolute;
+    top: 48px;
+    left: -11px;
+    width: 150px;
+    padding: 6px 0;
+    background-color: rgb(231, 191, 54);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transform: rotate(-45deg);
+    z-index: 10;
+    pointer-events: none;
+}

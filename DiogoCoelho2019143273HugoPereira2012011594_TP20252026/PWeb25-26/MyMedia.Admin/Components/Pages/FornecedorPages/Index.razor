@@ -1,0 +1,322 @@
+﻿@page "/produtos/fornecedor/gerir"
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Shared.Data.DTO.ProdutoDTO
+@using MyMedia.Shared.Data.DTO.CategoriaDTO
+@using MyMedia.Shared.Data.DTO.CategoriaDTO.SubCategoria
+@using MyMedia.Shared.Data.Enum
+@inject IProdutoService ProdutoService
+@inject ICategoriaService CategoriaService
+@inject ISubCategoriaService SubCategoriaService
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+
+<link rel="stylesheet" href="/CSS/gestaoProdutos.css" />
+
+<PageTitle>Meus Produtos</PageTitle>
+
+<h1>Meus Produtos</h1>
+
+@if (produtos == null)
+{
+    <p>Carregando...</p>
+}
+else
+{
+    <div class="mb-3">
+        <button class="btn btn-success" @onclick="CriarProduto">Criar Novo Produto</button>
+    </div>
+
+    <div class="mb-3 d-flex gap-2">
+        <select class="form-select" @onchange="OnCategoriaChange">
+            <option value="">Categoria</option>
+            @foreach (var cat in categorias)
+            {
+                <option value="@cat.Id">@cat.Nome</option>
+            }
+        </select>
+
+        <select class="form-select" @onchange="OnDisponibilidadeChange">
+            <option value="">Ativo</option>
+            <option value="true">Ativos</option>
+            <option value="false">Inativos</option>
+        </select>
+        <select class="form-select" @onchange="OnEstadoChange">
+            <option value="">Estado</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Invisivel">Invisível</option>
+            <option value="Visivel">Visível</option>
+        </select>
+        <select class="form-select" @onchange="OnFornecedorChange">
+            <option value="">Fornecedores</option>
+            @foreach (var fornecedor in produtos
+                    .Where(p => !string.IsNullOrWhiteSpace(p.FornecedorNome))
+                    .Select(p => p.FornecedorNome)
+                    .Distinct()
+                    .OrderBy(f => f))
+            {
+                <option value="@fornecedor">@fornecedor</option>
+            }
+        </select>
+    </div>
+
+    @if (subcategoriasFiltradas.Any())
+    {
+        <div class="mb-3">
+            <label>Subcategoria</label>
+            <select class="form-select" @onchange="OnSubCategoriaChange">
+                <option value="">Todas</option>
+                @foreach (var sub in subcategoriasFiltradas)
+                {
+                    <option value="@sub.Id">@sub.Nome</option>
+                }
+            </select>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Imagem</th>
+                    <th @onclick="@(() => OrdenarPor("Nome"))" style="cursor:pointer">
+                        Nome @(ordenacaoColuna == "Nome" ? (ordenacaoAscendente ? "↑" : "↓") : "")
+                    </th>
+                    <th>Descrição</th>
+                    <th @onclick="@(() => OrdenarPor("PrecoBase"))" style="cursor:pointer">
+                        Preço Base @(ordenacaoColuna == "PrecoBase" ? (ordenacaoAscendente ? "↑" : "↓") : "")
+                    </th>
+                    <th @onclick="@(() => OrdenarPor("PrecoFinal"))" style="cursor:pointer">
+                        Preço Final @(ordenacaoColuna == "PrecoFinal" ? (ordenacaoAscendente ? "↑" : "↓") : "")
+                    </th>
+                    <th @onclick="@(() => OrdenarPor("Stock"))" style="cursor:pointer">
+                        Stock @(ordenacaoColuna == "Stock" ? (ordenacaoAscendente ? "↑" : "↓") : "")
+                    </th>
+                    <th>Ativo</th>
+                    <th>Estado</th>
+                    <th>Categoria</th>
+                    <th>Subcategoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in produtosFiltrados)
+                {
+                    <tr @onclick="() => ProdutoSelected(p.Id)" style="cursor:pointer;">
+                        <td>
+                            @if (p.Imagem != null && p.Imagem.Length > 0)
+                            {
+                                <img src="@GetImageSrc(p.Imagem)" alt="Imagem" style="width:80px; height:80px;" class="img-thumbnail" />
+                            }
+                        </td>
+                        <td>@p.Nome</td>
+                        <td>@p.Descricao</td>
+                        <td>@p.PrecoBase €</td>
+                        <td>
+                            @if (p.PrecoFinal != null)
+                            {
+                                @p.PrecoFinal
+                    
+                                <text> €</text>
+                            }
+                            else
+                            {
+                                <text>--</text>
+                            }
+
+                        </td>
+                        <td>@p.Stock</td>
+                        <td>
+                            <span class="bg-@(p.Ativo ? "info" : "danger") p-1 text-white fw-bolder fs-6 border border-warning-subtle rounded">@(p.Ativo ? "Sim" : "Não")</span>
+                        </td>
+                        <td>
+                            @switch (p.Estado.ToString())
+                            {
+                                case "Invisivel":
+                                    <span class="bg-secondary p-1 text-white fw-bolder fs-6 border border-black rounded">@p.Estado.ToString()</span>
+                                    break;
+                                case "Visivel":
+                                    <span class="bg-success p-1 text-white fw-bolder fs-6 border border-success-subtle rounded">@p.Estado.ToString()</span>
+                                    break;
+                                case "Pendente":
+                                    <span class="bg-warning p-1 text-white fw-bolder fs-6 border border-warning-subtle rounded">@p.Estado.ToString()</span>
+                                    break;
+                            }
+
+                        </td>
+                        <td>@p.CategoriaNome</td>
+                        <td>
+                            @if (p.SubCategoriaNome != null)
+                            {
+                                @p.SubCategoriaNome
+                            }
+                            else
+                            {
+                                <text>--</text>
+                            }
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" @onclick="() => EditarProduto(p.Id)" @onclick:stopPropagation="true">Editar</button>
+                            <button class="btn btn-sm btn-danger me-1" @onclick="() => ApagarProduto(p.Id)" @onclick:stopPropagation="true">Apagar</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    List<ProdutoDTO> produtos = new();
+    List<ProdutoDTO> produtosFiltrados = new();
+    List<CategoriaDTO> categorias = new();
+    List<SubCategoriaDTO> subcategoriasFiltradas = new();
+
+    int? categoriaSelecionadaId;
+    int? subcategoriaSelecionadaId;
+    bool? ativoSelecionado;
+    EstadoProduto? estadoSelecionado;
+    string? fornecedorSelecionado;
+
+    private string? ordenacaoColuna;
+    private bool ordenacaoAscendente = true;
+    private string? userId;
+
+    string token;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+        userId = await JS.InvokeAsync<string>("localStorage.getItem", "userId");
+
+        categorias = await CategoriaService.GetAll();
+        subcategoriasFiltradas = new();
+
+        produtos = await ProdutoService.GetByFornecedor(token);
+        produtosFiltrados = produtos;
+
+        StateHasChanged();
+    }
+
+    private void OrdenarPor(string coluna)
+    {
+        if (ordenacaoColuna == coluna) ordenacaoAscendente = !ordenacaoAscendente;
+        else { ordenacaoColuna = coluna; ordenacaoAscendente = true; }
+
+        produtosFiltrados = coluna switch
+        {
+            "Nome" => ordenacaoAscendente ? produtosFiltrados.OrderBy(p => p.Nome).ToList() : produtosFiltrados.OrderByDescending(p => p.Nome).ToList(),
+            "PrecoBase" => ordenacaoAscendente ? produtosFiltrados.OrderBy(p => p.PrecoBase).ToList() : produtosFiltrados.OrderByDescending(p => p.PrecoBase).ToList(),
+            "PrecoFinal" => ordenacaoAscendente ? produtosFiltrados.OrderBy(p => p.PrecoFinal).ToList() : produtosFiltrados.OrderByDescending(p => p.PrecoFinal).ToList(),
+            "Stock" => ordenacaoAscendente ? produtosFiltrados.OrderBy(p => p.Stock).ToList() : produtosFiltrados.OrderByDescending(p => p.Stock).ToList(),
+            _ => produtosFiltrados
+        };
+    }
+
+    void AplicarFiltros()
+    {
+        IEnumerable<ProdutoDTO> query = produtos;
+
+        if (categoriaSelecionadaId.HasValue)
+            query = query.Where(p => p.CategoriaId == categoriaSelecionadaId.Value);
+
+        if (subcategoriaSelecionadaId.HasValue)
+            query = query.Where(p => p.SubCategoriaId == subcategoriaSelecionadaId.Value);
+
+        if (ativoSelecionado.HasValue)
+            query = query.Where(p => p.Ativo == ativoSelecionado.Value);
+
+        if (estadoSelecionado.HasValue)
+            query = query.Where(p => p.Estado == estadoSelecionado.Value);
+
+        if (!string.IsNullOrWhiteSpace(fornecedorSelecionado))
+            query = query.Where(p => p.FornecedorNome == fornecedorSelecionado);
+
+        produtosFiltrados = query.ToList();
+    }
+    private void ProdutoSelected(int produtoId)
+    {
+        NavigationManager.NavigateTo($"/produto/registados/{produtoId}/{"forn"}");
+    }
+    private async Task OnCategoriaChange(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var catId))
+        {
+            categoriaSelecionadaId = catId;
+            subcategoriasFiltradas = await SubCategoriaService.GetByCategoria(
+                catId,
+                await JS.InvokeAsync<string>("localStorage.getItem", "token")
+            );
+            subcategoriaSelecionadaId = null;
+        }
+        else
+        {
+            categoriaSelecionadaId = null;
+            subcategoriaSelecionadaId = null;
+            subcategoriasFiltradas.Clear();
+        }
+        AplicarFiltros();
+    }
+
+    private void OnSubCategoriaChange(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var subId)) subcategoriaSelecionadaId = subId;
+        else subcategoriaSelecionadaId = null;
+        AplicarFiltros();
+    }
+
+    private void OnDisponibilidadeChange(ChangeEventArgs e)
+    {
+        if (bool.TryParse(e.Value?.ToString(), out var ativo))
+            ativoSelecionado = ativo;
+        else
+            ativoSelecionado = null;
+
+        AplicarFiltros();
+    }
+    private void OnEstadoChange(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            estadoSelecionado = null;
+        }
+        else if (Enum.TryParse<EstadoProduto>(value, out var estado))
+        {
+            estadoSelecionado = estado;
+        }
+
+        AplicarFiltros();
+    }
+    private void OnFornecedorChange(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+
+        if (string.IsNullOrWhiteSpace(value))
+            fornecedorSelecionado = null;
+        else
+            fornecedorSelecionado = value;
+
+        AplicarFiltros();
+    }
+
+    void CriarProduto() => NavigationManager.NavigateTo("/produtos/fornecedor/create");
+    void EditarProduto(int id) => NavigationManager.NavigateTo($"/produtos/fornecedor/edit/{id}");
+
+    async Task ApagarProduto(int id)
+    {
+        var token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+        await ProdutoService.Delete(id, token);
+        produtos = await ProdutoService.GetByFornecedor(token);
+        produtosFiltrados = produtos;
+    }
+
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0) return null;
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+}

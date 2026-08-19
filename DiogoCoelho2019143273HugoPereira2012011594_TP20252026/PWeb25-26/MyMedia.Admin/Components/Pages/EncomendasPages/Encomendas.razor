@@ -1,0 +1,231 @@
+﻿@page "/admin/encomendas"
+@using Microsoft.JSInterop
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Admin.Services
+@using MyMedia.Shared.Data.DTO.EncomendaDTO
+@using MyMedia.Shared.Data.DTO.UtilizadorDTO
+@inject EncomendaAdminService Service
+@inject IUserService userService
+@inject IJSRuntime JS
+<link rel="stylesheet" href="/CSS/adminEncomendas.css" />
+<PageTitle>Gestão de Vendas</PageTitle>
+<h3>Gestão de Vendas</h3>
+
+@if (encomendas == null)
+{
+    <p>A carregar...</p>
+}
+else
+{
+    <div class="mb-3">
+        <div class="row g-2 align-items-end">
+
+            <div class="col-md-3">
+                <label class="form-label">Pesquisar</label>
+                <InputText class="form-control"
+                           @bind-Value="filtroTexto"
+                           placeholder="Encomenda # ou Email" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Ordenar por</label>
+                <InputSelect class="form-control" @bind-Value="ordenacao">
+                    <option value="">--</option>
+                    <option value="precoAsc">Preço ↑</option>
+                    <option value="precoDesc">Preço ↓</option>
+                    <option value="dataAsc">Data ↑</option>
+                    <option value="dataDesc">Data ↓</option>
+                    <option value="estadoAsc">Estado ↑</option>
+                    <option value="estadoDesc">Estado ↓</option>
+                </InputSelect>
+            </div>
+
+        </div>
+    </div>
+    @foreach (var e in encomendasFiltradas)
+    {
+        <div class="card mb-3" @onclick="()=>ToggleAdminEncomendas(e.Id)" style="cursor:pointer;">
+            <div class="card-header">
+                <strong>Encomenda #@e.Id</strong> |
+                @e.EmailCliente
+                | 
+                @if(e.Estado == "Expedida")
+                {
+                    <span class="badge bg-success">@e.Estado </span>
+                }
+                @if(e.Estado == "Confirmada")
+                {
+                    <span class="badge bg-info">@e.Estado </span>
+                }
+                @if (e.Estado == "Rejeitada")
+                {
+                    <span class="badge bg-danger">@e.Estado </span>
+                }
+                @if (e.Estado == "Pendente")
+                {
+                    <span class="badge bg-warning">@e.Estado </span>
+                }
+                |
+                Data: @e.Data
+                |
+                Total: <strong>@e.Total €</strong>
+                
+                @{
+                    var userTratado = users?.FirstOrDefault(u => u.Id == e.ProcessadoPorUserId);
+
+                    if (userTratado != null)
+                    {
+                        <text> | Tratada por:</text>
+                        <text>@userTratado.Nome @userTratado.Apelido</text>
+                    }
+                }
+            </div>
+            @if(expandedEncomendas == e.Id)
+            {
+                <div class="card-body">
+                    <ul>
+                        <strong>Destinatário: </strong>
+                        <div class="moradaAdminContainer">
+                            <div class="moradaAdmin">
+                                @{
+                                    var user = users?.FirstOrDefault(u => u.Email == e.EmailCliente);
+                                    if (user != null)
+                                    {
+                                        <text>@user.Nome @user.Apelido</text>
+                                    }
+                                }
+                                <br />
+                                @e.Rua
+                                <br />
+                                @e.Localidade1
+                                @e.Localidade2
+                                @e.CodigoPostal
+                                <br />
+                                @e.Pais
+                            </div>
+                        </div>
+                        <strong>Encomenda:</strong>
+                        <div class="itenEncomendaContainer">
+                            @foreach (var i in e.Itens)
+                            {
+                            <li class="itenEncomenda">@i.Produto – @i.Quantidade x @i.PrecoUnitario €</li>
+                        }
+                </div>
+                </ul>
+
+                @if (e.Estado == "Pendente")
+                {
+                    <button class="btn btn-success me-2"
+                            @onclick="() => Confirmar(e.Id)">
+                        Confirmar
+                    </button>
+
+                    <button class="btn btn-danger"
+                            @onclick="() => Rejeitar(e.Id)">
+                        Rejeitar
+                    </button>
+                }
+
+                @if (e.Estado == "Confirmada")
+                {
+                    <button class="btn btn-primary"
+                            @onclick="() => Expedir(e.Id)">
+                        Expedir
+                    </button>
+                }
+            </div>
+            }
+            
+        </div>
+    }
+}
+
+@code {
+    List<EncomendaAdminDTO>? encomendas;
+
+    List<UserDTO>? users;
+    string token = "";
+    int expandedEncomendas = 0;
+
+    string filtroTexto = "";
+    string ordenacao = "";
+
+    List<EncomendaAdminDTO> encomendasFiltradas
+    {
+        get
+        {
+            if (encomendas == null) return new();
+
+            IEnumerable<EncomendaAdminDTO> query = encomendas;
+
+            // Filtrar por encomenda # ou email
+            if (!string.IsNullOrWhiteSpace(filtroTexto))
+            {
+                query = query.Where(e =>
+                    e.Id.ToString().Contains(filtroTexto, StringComparison.OrdinalIgnoreCase)
+                    || e.EmailCliente.Contains(filtroTexto, StringComparison.OrdinalIgnoreCase)
+                );
+            }
+
+            // Ordenação
+            query = ordenacao switch
+            {
+                "precoAsc" => query.OrderBy(e => e.Total),
+                "precoDesc" => query.OrderByDescending(e => e.Total),
+                "dataAsc" => query.OrderBy(e => e.Data),
+                "dataDesc" => query.OrderByDescending(e => e.Data),
+                "estadoAsc" => query.OrderBy(e => e.Estado),
+                "estadoDesc" => query.OrderByDescending(e => e.Estado),
+                _ => query
+            };
+
+            return query.ToList();
+        }
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+        token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+        encomendas = await Service.GetAll(token);
+        users = await userService.GetAll(token);
+        StateHasChanged();
+    }
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+    //     encomendas = await Service.GetAll(token);
+    //     users = await userService.GetAll(token);
+    // }
+
+    async Task Confirmar(int id)
+    {
+		// Console.WriteLine("Confirmar encomenda ID: " + id);
+        await Service.Confirmar(id, token);
+        encomendas = await Service.GetAll(token);
+    }
+
+    async Task Rejeitar(int id)
+    {
+        await Service.Rejeitar(id, token);
+        encomendas = await Service.GetAll(token);
+    }
+
+    async Task Expedir(int id)
+    {
+        await Service.Expedir(id, token);
+        encomendas = await Service.GetAll(token);
+    }
+    private async Task ToggleAdminEncomendas(int encomendaID)
+    {
+        if (expandedEncomendas == encomendaID)
+        {
+            expandedEncomendas = 0;
+        }
+        else
+        {
+            expandedEncomendas = encomendaID;
+        }
+    }
+
+}

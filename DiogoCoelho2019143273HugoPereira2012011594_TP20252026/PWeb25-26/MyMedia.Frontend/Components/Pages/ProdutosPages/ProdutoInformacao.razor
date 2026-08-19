@@ -1,0 +1,117 @@
+﻿@page "/produto/{ProdutoId:int}"
+@page "/produto/registados/{ProdutoId:int}/{UserRegistado}"
+@using MyMedia.Frontend.Interfaces
+@using MyMedia.Shared.Data.DTO.ProdutoDTO
+@inject IProdutoService ProdutoService
+@inject ICarrinhoService Carrinho
+@inject IJSRuntime JS
+@inject NavigationManager NavigationManager
+<link rel="stylesheet" href="/CSS/produtoIformacao.css" />
+<PageTitle>Detalhes do Produto</PageTitle>
+
+@if (produto == null)
+{
+    <p>A carregar produto...</p>
+}
+else
+{
+    <div class="container mt-4">
+        <div class="row">
+            
+            <!-- IMAGEM -->
+            <div class="col-md-5 text-center">
+                @if (produto.Imagem != null && produto.Imagem.Length > 0)
+                {
+                    <div class="image-container">
+                        @if (produto.Stock < 1)
+                        {
+                            <div class="out-of-stock-produto">Sem Stock</div>
+                        }
+                        @if (produto.Stock > 0 && produto.Stock < 4)
+                        {
+                            <div class="poucas-unidades-produto">Poucas Unidades</div>
+                        }
+                        <img src="@GetImageSrc(produto.Imagem)" class="img-fluid rounded shadow-sm" style="max-height:400px; object-fit:contain;" />
+                    </div>
+
+
+                }
+                else
+                {
+                    <div class="placeholder bg-light rounded shadow-sm" style="height:400px; display:flex; align-items:center; justify-content:center;">
+                        Sem imagem
+                    </div>
+                }
+            </div>
+
+            <!-- DETALHES -->
+            <div class="col-md-7">
+                <h2>@produto.Nome</h2>
+                <p class="text-muted">Categoria: @produto.CategoriaNome / Subcategoria: @produto.SubCategoriaNome</p>
+
+                <h4 class="text-success">@produto.PrecoFinal €</h4>
+                <p>Stock: <strong>@produto.Stock</strong> unidades</p>
+
+                <!-- DESCRIÇÃO COM LIMITADOR DE LINHAS -->
+                <div class="descricao-produto mb-3">
+                    @produto.Descricao
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="mb-3">
+                    
+                    <button class="btn @(produto.Stock < 1 ? "btn-danger" : "btn-success") me-2" 
+                    @onclick="AdicionarAoCarrinho" 
+                    disabled="@(produto.Stock < 1)">
+                        @(produto.Stock < 1 ? "Sem Stock" : "Adicionar ao carrinho")
+                    </button>
+                    <button class="btn btn-outline-secondary" @onclick="Voltar">Voltar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int ProdutoId { get; set; }
+    [Parameter] public string UserRegistado { get; set; }
+
+    private ProdutoDTO produto;
+
+    protected override async Task OnInitializedAsync()
+    {
+        produto = await ProdutoService.GetById(ProdutoId);
+    }
+
+    private async Task AdicionarAoCarrinho()
+    {
+        Carrinho.Adicionar(produto);
+        Voltar();
+    }
+
+    private void Voltar()
+    {
+        Console.WriteLine(UserRegistado);
+
+        switch (UserRegistado)
+        {
+            case "AdmFunc":
+                NavigationManager.NavigateTo("/produtos/gerir");
+                break;
+            case "forn":
+                Console.WriteLine("aqui");
+                NavigationManager.NavigateTo("/produtos/fornecedor/gerir");
+                break;
+            default:
+                NavigationManager.NavigateTo("/");
+                break;
+        }
+            
+    }
+
+    private string GetImageSrc(byte[] image)
+    {
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+}

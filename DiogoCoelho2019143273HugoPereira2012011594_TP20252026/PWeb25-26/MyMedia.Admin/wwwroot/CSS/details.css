@@ -1,0 +1,38 @@
+﻿.descricao-produto {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 4.5em;
+}
+.out-of-stock {
+    position: absolute;
+    top: 30px;
+    left: -5px;
+    width: 100px;
+    padding: 6px 0;
+    background-color: rgb(203, 40, 54);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transform: rotate(-45deg);
+    /*z-index: 10;*/
+    pointer-events: none;
+}
+
+.poucas-unidades {
+    position: absolute;
+    top: 48px;
+    left: -11px;
+    width: 150px;
+    padding: 6px 0;
+    background-color: rgb(231, 191, 54);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    transform: rotate(-45deg);
+    /*z-index: 10;*/
+    pointer-events: none;
+}

@@ -1,0 +1,126 @@
+﻿@page "/categoria/create"
+@using Microsoft.EntityFrameworkCore
+@using MyMedia.Frontend.Entities
+@using MyMedia.Frontend.Interfaces
+@using MyMedia.Frontend.Services
+@using MyMedia.Shared.Data.DTO.CategoriaDTO
+
+
+
+@inject NavigationManager NavigationManager
+@inject ICategoriaService CategoriaService
+@inject IJSRuntime JS
+
+<PageTitle>Criar Categoria</PageTitle>
+
+<h1 class="mb-4">Criar Categoria</h1>
+@if(categorias == null)
+{
+    <p><em>Carregando...</em></p>
+}
+else
+{
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <EditForm Model="categoria" OnValidSubmit="CreateCategoria">
+                        <DataAnnotationsValidator />
+                        <ValidationSummary class="text-danger mb-3" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Nome</label>
+                            <InputText @bind-Value="categoria.Nome" class="form-control" placeholder="Digite o nome da categoria" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ordem</label>
+                            <InputNumber @bind-Value="categoria.Ordem" class="form-control" placeholder="Digite a ordem da categoria" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Imagem</label>
+                            <InputFile OnChange="OnInputFileChange" class="form-control" />
+                            @if (categoria.Imagem != null)
+                            {
+                                <img src="@($"data:image/png;base64,{Convert.ToBase64String(categoria.Imagem)}")"
+                                     alt="Preview da imagem"
+                                     class="img-thumbnail mt-2"
+                                     style="max-height:150px;" />
+                            }
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Criar Categoria</button>
+                    </EditForm>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(mensagem))
+            {
+                <div class="alert alert-danger mt-2">@mensagem</div>
+            }
+        </div>
+    </div>
+
+}
+
+
+@code {
+    List<CategoriaDTO> categorias = new();
+    private CategoriaCreateDTO categoria = new CategoriaCreateDTO();
+    string mensagem = "";
+ //    protected override async Task OnInitializedAsync()
+ //    {
+ //        var token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+ //        categorias = await CategoriaService.GetAll();
+	// }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+        var token = await SecureStorage.Default.GetAsync("token");
+        categorias = await CategoriaService.GetAll();
+        StateHasChanged();
+    }
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            using var stream = file.OpenReadStream(maxAllowedSize: 1024 * 1024 * 10); // 10MB max
+            using var ms = new MemoryStream();
+            await stream.CopyToAsync(ms);
+            categoria.Imagem = ms.ToArray();
+        }
+    }
+
+    private async Task CreateCategoria()
+    {
+        var token = await SecureStorage.Default.GetAsync("token");
+
+        // Verifica se já existe alguma categoria com a mesma ordem
+        if (categorias.Any(c => c.Ordem == categoria.Ordem))
+        {
+            // Tratar erro
+            mensagem = $"Já existe uma categoria com a Ordem {categoria.Ordem}!";
+            return;
+        }
+
+        var sucesso = await CategoriaService.CreateCategoria(categoria, token);
+        if (sucesso)
+        {
+            NavigationManager.NavigateTo("/categoria");
+
+        }
+        else
+        {
+            
+        }
+    }
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0)
+            return null; // ou devolve URL de um ícone padrão
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+}

@@ -1,0 +1,31 @@
+﻿@page "/logout"
+@using Microsoft.Maui.Storage
+@using MyMedia.Frontend.Data
+@using MyMedia.Frontend.Services
+
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject CustomAuthenticationStateProvider AuthProvider
+@inject UserRoleService userRoleService
+<h1>Logging out...</h1>
+@code {
+    protected override async void OnInitialized()
+    {
+        
+        try
+        {
+            await SecureStorage.SetAsync("token", string.Empty);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Erro ao limpar token: " + ex);
+        }
+
+        // Atualiza estado de autenticação
+        await AuthProvider.MarkUserAsLoggedOut();
+
+		userRoleService.Dispose();
+        // Redireciona para home
+        Nav.NavigateTo("/", true);
+    }
+}

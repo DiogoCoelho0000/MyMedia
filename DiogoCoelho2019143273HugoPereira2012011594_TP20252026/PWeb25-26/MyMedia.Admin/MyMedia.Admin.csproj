@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-MyMedia.Admin-76420e87-a1ab-46c6-bb3d-40e714cbda6d</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Components\Pages\CategoriasPages\Delete.razor~RF52148ce.TMP\**" />
+    <Content Remove="Components\Pages\CategoriasPages\Delete.razor~RF52148ce.TMP\**" />
+    <EmbeddedResource Remove="Components\Pages\CategoriasPages\Delete.razor~RF52148ce.TMP\**" />
+    <None Remove="Components\Pages\CategoriasPages\Delete.razor~RF52148ce.TMP\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\CSS\home.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.20" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.20" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.21" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.20" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.20" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MyMedia.Shared\MyMedia.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

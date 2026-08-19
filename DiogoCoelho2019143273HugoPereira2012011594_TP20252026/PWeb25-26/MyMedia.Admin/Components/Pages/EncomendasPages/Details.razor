@@ -1,0 +1,23 @@
+﻿@page "/encomendas/{Id}"
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Shared.Data.DTO.EncomendaDTO
+@inject IEncomendaService Service
+
+<h3>Detalhes</h3>
+
+<ul>
+    @foreach (var i in encomenda.Itens)
+    {
+        <li>@i.ProdutoNome - @i.Quantidade</li>
+    }
+</ul>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    EncomendaDTO encomenda = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        encomenda = await Service.GetById(Id);
+    }
+}

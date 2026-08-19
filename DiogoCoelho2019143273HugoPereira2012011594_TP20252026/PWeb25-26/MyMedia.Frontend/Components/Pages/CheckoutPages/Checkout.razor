@@ -1,0 +1,217 @@
+﻿@page "/checkout"
+@using MyMedia.Frontend.Entities
+@using MyMedia.Frontend.Interfaces
+@using MyMedia.Shared.Data.DTO.EncomendaDTO
+@using MyMedia.Shared.Data.DTO.ItemEncomendaDTO
+@using System.Net.Http.Headers
+@using MyMedia.Shared.Data.DTO.UtilizadorDTO
+@inject ICarrinhoService Carrinho
+@inject IHttpClientFactory ClientFactory
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<h3>Finalizar Compra</h3>
+
+@if (!Carrinho.Itens.Any())
+{
+    <p>Carrinho vazio</p>
+}
+else
+{
+    <EditForm Model="checkoutModel" OnValidSubmit="Finalizar">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <h5>Itens no Carrinho:</h5>
+        <div class="row g-3">
+            @foreach (var i in Carrinho.Itens)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="card h-100 shadow-sm position-relative">
+                        <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1" @onclick="() => RemoverItem(i)">
+                            @* @onclick="() =>  RemoverItem(i) " *@
+                            <i class="bi bi-trash"></i> 
+                        </button>
+
+                        <img src="@GetImageSrc(i.Imagem)" class="card-img-top produto-imagem-checkout rounded-top" style="height:150px; object-fit:contain;" />
+                        <div class="card-body">
+                            <h6 class="card-title">@i.Nome</h6>
+                            <div class="d-flex align-items-center mb-2">
+                                <label class="me-2 mb-0">Quantidade:</label>
+                                @* <InputNumber class="form-control" style="width:70px;" @bind-Value="i.Quantidade"
+                                             min="0" />@* @onchange="(_) => AtualizarItem(i) "*@
+                                <InputNumber class="form-control"
+                                             style="width:70px;"
+                                             Value="i.Quantidade"
+                                             ValueChanged="(int q) => AtualizarQuantidade(i, q)"
+                                             ValueExpression="@(() => i.Quantidade)" />
+                            </div>
+                            <p class="card-text"><strong>Total:</strong> @(i.Preco* i.Quantidade) €</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <p><strong>Total:</strong> @Carrinho.Total() €</p>
+
+        <hr />
+
+        <h5>Morada de Entrega</h5>
+        <div class="mb-3">
+            <label>Rua</label>
+            <InputText class="form-control" @bind-Value="checkoutModel.Rua" required />
+        </div>
+        <div class="mb-3">
+            <label>Localidade 1</label>
+            <InputText class="form-control" @bind-Value="checkoutModel.Localidade1" required />
+        </div>
+        <div class="mb-3">
+            <label>Localidade 2</label>
+            <InputText class="form-control" @bind-Value="checkoutModel.Localidade2" />
+        </div>
+        <div class="mb-3">
+            <label>Codigo Postal</label>
+            <InputText class="form-control" @bind-Value="checkoutModel.CodigoPostal" />
+        </div>
+        <div class="mb-3">
+            <label>País</label>
+            <InputText class="form-control" @bind-Value="checkoutModel.Pais" required />
+        </div>
+
+        <h5>Método de Pagamento</h5>
+        <div class="mb-3">
+            <InputSelect class="form-control" @bind-Value="checkoutModel.MetodoPagamento" required>
+                <option value="">Escolher...</option>
+                <option value="Cartão">Cartão</option>
+                <option value="Paypal">Paypal</option>
+                <option value="MBWay">MBWay</option>
+            </InputSelect>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Confirmar Encomenda</button>
+    </EditForm>
+}
+
+@if (resumo != null)
+{
+    <hr />
+    <h4>Resumo da Encomenda</h4>
+    <p><strong>Data</strong></p>
+    <p>@resumo.DataCriacao.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Morada</strong></p>
+    <p>@resumo.Rua</p>
+    <p>@resumo.Localidade1 @resumo.Localidade2 @resumo.CodigoPostal</p>
+    <p>@resumo.Pais</p>
+    <p><strong>Método de Pagamento:</strong> @resumo.MetodoPagamento</p>
+    <p><strong>Total:</strong> @resumo.Itens.Sum(i => i.TotalLinha).ToString("C")</p>
+
+    <ul>
+        @foreach (var item in resumo.Itens)
+        {
+            <li>@item.ProdutoNome — @item.Quantidade x @item.PrecoUnitario.ToString("C") = @item.TotalLinha.ToString("C")</li>
+        }
+    </ul>
+
+    <p class="text-success">✔ Encomenda criada com sucesso!</p>
+}
+
+@code {
+    EncomendaCreateDTO checkoutModel = new()
+    {
+        Itens = new List<ItemEncomendaCreateDTO>()
+    };
+    EncomendaDTO? resumo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Preencher itens do carrinho
+        checkoutModel.Itens = Carrinho.Itens.Select(i => new ItemEncomendaCreateDTO
+        {
+            ProdutoId = i.ProdutoId,
+            Quantidade = i.Quantidade,
+        }).ToList();
+
+        // Se quiseres, podes carregar dados do perfil para morada:
+        var token = await SecureStorage.Default.GetAsync("token");
+        if (!string.IsNullOrWhiteSpace(token))
+        {
+            var http = ClientFactory.CreateClient("api");
+            http.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token.Trim());
+
+            var perfil = await http.GetFromJsonAsync<UserDTO>("api/conta/perfil");
+            if (perfil != null)
+            {
+                checkoutModel.Rua = perfil.Rua ?? "";
+                checkoutModel.Localidade1 = perfil.Localidade1 ?? "";
+                checkoutModel.Localidade2 = perfil.Localidade2 ?? "";
+                checkoutModel.CodigoPostal = perfil.CodigoPostal ?? "";
+                checkoutModel.Pais = perfil.Pais ?? "";
+            }
+        }
+    }
+    protected override void OnInitialized()
+    {
+        Carrinho.OnChange += StateHasChanged;
+    }
+    public void Dispose()
+    {
+        Carrinho.OnChange -= StateHasChanged;
+	}
+
+    async Task Finalizar()
+    {
+        
+        var token = await SecureStorage.Default.GetAsync("token");
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            Nav.NavigateTo("/login?returnUrl=/checkout");
+            return;
+        }
+
+        var http = ClientFactory.CreateClient("api");
+        http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token.Trim());
+        
+        var response = await http.PostAsJsonAsync("api/encomendas", checkoutModel);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var erro = await response.Content.ReadAsStringAsync();
+            Console.WriteLine($"ERRO {response.StatusCode}: {erro}");
+            return;
+        }
+
+        resumo = await response.Content.ReadFromJsonAsync<EncomendaDTO>();
+        Carrinho.limpar();
+    }
+
+    void AtualizarQuantidade(ItemCarrinho item, int novaQuantidade)
+    {
+        Carrinho.AtualizarQuantidade(item.ProdutoId, novaQuantidade);
+
+        // sincronizar checkoutModel
+        checkoutModel.Itens = Carrinho.Itens.Select(i => new ItemEncomendaCreateDTO
+        {
+            ProdutoId = i.ProdutoId,
+            Quantidade = i.Quantidade
+        }).ToList();
+    }
+    void RemoverItem(ItemCarrinho item)
+    {
+        Carrinho.Remover(item.ProdutoId);
+
+        checkoutModel.Itens = Carrinho.Itens.Select(i => new ItemEncomendaCreateDTO
+        {
+            ProdutoId = i.ProdutoId,
+            Quantidade = i.Quantidade
+        }).ToList();
+    }
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0)
+            return null; // ou URL padrão
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+}

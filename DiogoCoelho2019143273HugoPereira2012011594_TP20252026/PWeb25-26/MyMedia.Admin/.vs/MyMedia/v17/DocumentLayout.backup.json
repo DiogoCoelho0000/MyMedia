@@ -1,0 +1,648 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\mauiprogram.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\perfildto\\perfilupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\produtodto\\produtodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\enum\\estadoproduto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\enum\\estadoencomenda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\data\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\data\\customauthenticationstateprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\components\\pages\\admin\\adminusers.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\components\\pages\\admin\\adminroles.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D34E85F-99C8-4AB9-9370-ACD630704DE2}|..\\MyMedia.Frontend\\MyMedia.Frontend.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.frontend\\components\\pages\\admin\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\categoriadto\\categoriadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\categoriadto\\categoriacreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\autenticacaodto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\autenticacaodto\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\autenticacaodto\\authresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\perfildto\\perfildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\utilizadordto\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\utilizadordto\\userroledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\produtodto\\produtocreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\produtodto\\aprovarprodutodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\itemencomendadto\\itemencomendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\encomendadto\\encomendadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\encomendadto\\encomendaadmindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\encomendadto\\encomendacreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C4F9697-F4A5-4C81-A9EC-8F236C66459F}|..\\MyMedia.Shared\\MyMedia.Shared.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.shared\\data\\dto\\encomendadto\\encomendaestadodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\components\\pages\\utilizadorespages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:components\\pages\\utilizadorespages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\components\\pages\\checkoutpages\\checkout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:components\\pages\\checkoutpages\\checkout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\produto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\itemencomenda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\encomenda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\enum\\estadoproduto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0BDDD8FB-AC14-47B4-AF32-6F4BC5363837}|..\\MyMedia.API\\MyMedia.API.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.api\\entities\\enum\\estadoencomenda.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|c:\\users\\f2kth\\source\\repos\\pweb25-26\\mymedia.admin\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{59616DB0-B4D3-4584-9062-CAC5C071E57D}|MyMedia.Admin.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{7cc9e714-2774-4fc6-8631-a07eee703286}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-05T14:14:27.636Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MauiProgram.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\MauiProgram.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\MauiProgram.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\MauiProgram.cs",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\MauiProgram.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAADIAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-05T14:14:08.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAUwMIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T17:18:37.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAUwNsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T17:18:01.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PerfilUpdateDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilUpdateDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilUpdateDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilUpdateDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilUpdateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T17:05:14.059Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AdminUsers.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminUsers.razor",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminUsers.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminUsers.razor",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminUsers.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:59:43.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CustomAuthenticationStateProvider.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\CustomAuthenticationStateProvider.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Data\\CustomAuthenticationStateProvider.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\CustomAuthenticationStateProvider.cs",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Data\\CustomAuthenticationStateProvider.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:59:15.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Login.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\Login.razor",
+              "RelativeToolTip": "Components\\Pages\\Login.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:56:17.52Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Data\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\ApplicationUser.cs",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Data\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:59:13.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:59:12.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EstadoEncomenda.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\Enum\\EstadoEncomenda.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\Enum\\EstadoEncomenda.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\Enum\\EstadoEncomenda.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\Enum\\EstadoEncomenda.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:51.162Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EstadoProduto.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\Enum\\EstadoProduto.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\Enum\\EstadoProduto.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\Enum\\EstadoProduto.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\Enum\\EstadoProduto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:50.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProdutoDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoDTO.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:31.208Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AdminRoles.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminRoles.razor",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminRoles.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminRoles.razor",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\AdminRoles.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:59:43.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\_Imports.razor",
+              "RelativeDocumentMoniker": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\_Imports.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Frontend\\Components\\Pages\\Admin\\_Imports.razor",
+              "RelativeToolTip": "..\\MyMedia.Frontend\\Components\\Pages\\Admin\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:59:42.544Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RegisterDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\RegisterDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\RegisterDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\RegisterDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\RegisterDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:58:00.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AuthResponseDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\AuthResponseDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\AuthResponseDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\AuthResponseDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\AuthResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:59.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoginDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\LoginDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\LoginDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\LoginDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\AutenticacaoDTO\\LoginDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:58.559Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "UserRoleDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserRoleDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserRoleDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserRoleDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserRoleDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:39.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "UserDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\UtilizadorDTO\\UserDTO.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAmwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:38.89Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CategoriaCreateDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaCreateDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaCreateDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaCreateDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaCreateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:00.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CategoriaDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\CategoriaDTO\\CategoriaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:56:59.598Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ProdutoCreateDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoCreateDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoCreateDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoCreateDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\ProdutoCreateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:35.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AprovarProdutoDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\AprovarProdutoDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\AprovarProdutoDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\AprovarProdutoDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\ProdutoDTO\\AprovarProdutoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:34.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PerfilDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\PerfilDTO\\PerfilDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:26.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ItemEncomendaDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ItemEncomendaDTO\\ItemEncomendaDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\ItemEncomendaDTO\\ItemEncomendaDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\ItemEncomendaDTO\\ItemEncomendaDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\ItemEncomendaDTO\\ItemEncomendaDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:21.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "EncomendaAdminDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaAdminDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaAdminDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaAdminDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaAdminDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:08.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "EncomendaCreateDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaCreateDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaCreateDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaCreateDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaCreateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:07.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "EncomendaDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaDTO.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA8wB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:04.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "EncomendaEstadoDTO.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaEstadoDTO.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaEstadoDTO.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaEstadoDTO.cs",
+              "RelativeToolTip": "..\\MyMedia.Shared\\Data\\DTO\\EncomendaDTO\\EncomendaEstadoDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:57:03.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\UtilizadoresPages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\UtilizadoresPages\\Index.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\UtilizadoresPages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\UtilizadoresPages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:56:37.366Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Checkout.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\CheckoutPages\\Checkout.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\CheckoutPages\\Checkout.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Pages\\CheckoutPages\\Checkout.razor",
+              "RelativeToolTip": "Components\\Pages\\CheckoutPages\\Checkout.razor",
+              "ViewState": "AgIAABUAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:56:00.915Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Produto.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Produto.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\Produto.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Produto.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\Produto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:26.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ItemEncomenda.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\ItemEncomenda.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\ItemEncomenda.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\ItemEncomenda.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\ItemEncomenda.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:25.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Encomenda.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Encomenda.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\Encomenda.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Encomenda.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\Encomenda.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:23.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Categoria.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Categoria.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\Categoria.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Categoria.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\Categoria.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:22.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\ApplicationUser.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:21.031Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "EstadoProduto.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Enum\\EstadoProduto.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\Enum\\EstadoProduto.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Enum\\EstadoProduto.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\Enum\\EstadoProduto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:19.911Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "EstadoEncomenda.cs",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Enum\\EstadoEncomenda.cs",
+              "RelativeDocumentMoniker": "..\\MyMedia.API\\Entities\\Enum\\EstadoEncomenda.cs",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.API\\Entities\\Enum\\EstadoEncomenda.cs",
+              "RelativeToolTip": "..\\MyMedia.API\\Entities\\Enum\\EstadoEncomenda.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T16:55:18.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\f2kth\\source\\repos\\PWeb25-26\\MyMedia.Admin\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-04T16:50:28.709Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

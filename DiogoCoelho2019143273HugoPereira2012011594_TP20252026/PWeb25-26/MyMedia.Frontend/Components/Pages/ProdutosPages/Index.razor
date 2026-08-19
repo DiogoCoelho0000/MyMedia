@@ -1,0 +1,106 @@
+﻿@page "/produtos"
+@using MyMedia.Frontend.Interfaces
+@using MyMedia.Frontend.Services
+@using MyMedia.Shared.Data.DTO.CategoriaDTO
+@using MyMedia.Shared.Data.DTO.ProdutoDTO
+@inject IProdutoService ProdutoService
+@inject ICategoriaService CategoriaService
+@inject IJSRuntime JS
+
+<PageTitle>Produtos</PageTitle>
+
+<h1>Produtos</h1>
+
+@if (produtos == null)
+{
+    <p>Carregando...</p>
+}
+else
+{
+    <div class="mb-3">
+        <label>Filtrar por categoria:</label>
+        <select class="form-select" @onchange="FiltrarCategoria">
+            <option value="">Todas</option>
+            @foreach (var cat in categorias)
+            {
+                <option value="@cat.Id">@cat.Nome</option>
+            }
+        </select>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Stock</th>
+                    <th>Disponível</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in produtosFiltrados)
+                {
+                    <tr>
+                        <td>@p.Nome</td>
+                        <td>@p.PrecoBase €</td>
+                        <td>@p.Stock</td>
+                        <td>@(p.Ativo ? "Sim" : "Não")</td>
+                        <td>@p.CategoriaNome</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" @onclick="() => EditarProduto(p.Id)">Editar</button>
+                            <button class="btn btn-sm btn-danger me-1" @onclick="() => ApagarProduto(p.Id)">Apagar</button>
+                            <button class="btn btn-sm btn-warning" @onclick="() => ToggleAtivo(p.Id)">
+                                @(p.Ativo ? "Desativar" : "Ativar")
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    List<ProdutoDTO> produtos = new();
+    List<ProdutoDTO> produtosFiltrados = new();
+    List<CategoriaDTO> categorias = new();
+    int? categoriaSelecionadaId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        categorias = await CategoriaService.GetAll();
+        //produtos = await ProdutoService.GetAll();
+        produtosFiltrados = produtos;
+    }
+
+    void FiltrarCategoria(ChangeEventArgs e)
+    {
+        var val = e.Value?.ToString();
+        categoriaSelecionadaId = string.IsNullOrEmpty(val) ? null : int.Parse(val);
+        produtosFiltrados = categoriaSelecionadaId.HasValue
+            ? produtos.Where(p => p.CategoriaId == categoriaSelecionadaId.Value).ToList()
+            : produtos.ToList();
+    }
+
+    //void EditarProduto(int id) => NavigationManager.NavigateTo($"/produtos/edit/{id}");
+    async Task ApagarProduto(int id)
+    {
+        // await ProdutoService.Delete(id);
+        // produtos = await ProdutoService.GetAll();
+        // produtosFiltrados = produtos;
+    }
+
+    async Task ToggleAtivo(int id)
+    {
+        // await ProdutoService.ToggleAtivo(id);
+        // produtos = await ProdutoService.GetAll();
+        // produtosFiltrados = produtos;
+    }
+    async Task EditarProduto(int id)
+    {
+        
+    }
+}

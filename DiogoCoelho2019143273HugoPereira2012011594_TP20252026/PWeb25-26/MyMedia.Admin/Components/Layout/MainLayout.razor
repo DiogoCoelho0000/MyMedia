@@ -1,0 +1,195 @@
+﻿@using MyMedia.Admin.Interfaces
+@using MyMedia.Admin.Services
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject UserRoleService userRoleService
+@inject ICarrinhoService Carrinho
+
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <AuthorizeView Roles="Admin,Cliente,Funcionario,Fornecedor">
+                <div class="dropdown d-inline ms-3">
+                    <a class="nav-link" @onclick="ToggleDropdown" style="cursor:pointer;">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-start @(showDropdown ? "show" : "")">
+                        <AuthorizeView Roles="Cliente,Funcionario,Fornecedor">
+                            <Authorized Context="clienteContext">
+                                <li><NavLink class="dropdown-item m-0" href="/perfil">Perfil</NavLink></li>
+                                @* <li><NavLink class="dropdown-item m-0" href="/minhas-encomendas">Minhas Encomendas</NavLink></li> *@
+                                <li><hr class="dropdown-divider" /></li>
+                            </Authorized>
+                        </AuthorizeView>
+                        <!-- MINHAS ENCOMENDAS: APENAS CLIENTE -->
+                        <AuthorizeView Roles="Cliente">
+                            <Authorized Context="minhasEncomendasContext">
+                                <li><NavLink class="dropdown-item m-0" href="/minhas-encomendas">Minhas Encomendas</NavLink></li>
+                                <li><hr class="dropdown-divider" /></li>
+                            </Authorized>
+                        </AuthorizeView>
+                        <li>
+                            <NavLink class="dropdown-item m-0" href="Logout">Logout</NavLink>
+                        </li>
+                    </ul>
+                </div>
+            </AuthorizeView>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link px-0" href="/checkout" Match="NavLinkMatch.All">
+                    <i class="bi bi-cart4">
+                        @if (Carrinho.Itens.Sum(i => i.Quantidade) > 0)
+                        {
+                            @Carrinho.Itens.Sum(i => i.Quantidade)
+                            <span class="mx-1">|</span>
+                        }
+
+                        @if (Carrinho.Itens.Sum(i => i.Quantidade) > 0)
+                        {
+                            @Carrinho.Total()
+                            <span class="mx-1">€</span>
+                        }
+
+                    </i>
+                </NavLink>
+            </div>
+
+
+            <AuthorizeView Roles="Admin">
+                <Authorized>
+                    <span>Olá, @context.User.Identity?.Name!</span>
+                    <span class="badge bg-success text-white fw-bolder border border-black ms-2">Admin</span>
+                </Authorized>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Funcionario">
+                <Authorized>
+                    <span>Olá, @context.User.Identity?.Name!</span>
+                    <span class="badge bg-warning text-white fw-bolder border border-black ms-2">Funcinario</span>
+                </Authorized>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Fornecedor">
+                <Authorized>
+                    <span>Olá, @context.User.Identity?.Name!</span>
+                    <span class="badge bg-danger text-white fw-bolder border border-black ms-2">Fornecedor</span>
+                </Authorized>
+            </AuthorizeView>
+
+
+            <AuthorizeView>
+                <NotAuthorized>
+                    <div class="d-inline">
+                        <NavLink class="nav-link d-inline p-0 ms-3" href="Login">Login</NavLink>
+                        <span class="mx-1">|</span>
+                        <NavLink class="nav-link d-inline p-0" href="Register">Register</NavLink>
+                    </div>
+                </NotAuthorized>
+            </AuthorizeView>
+
+
+            @* 
+            } *@
+
+
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+@code {
+    private string? currentUrl;
+    private bool isAdmin = false;
+
+    //protected override async Task OnInitializedAsync()
+    //{
+    //currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+    //NavigationManager.LocationChanged += OnLocationChanged;
+
+    //await CheckIfUserIsAdmin();
+    //}
+    private bool showDropdown = false;
+
+    void ToggleDropdown()
+    {
+        showDropdown = !showDropdown;
+    }
+    protected override async Task OnInitializedAsync()
+    {
+
+
+        //currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        //NavigationManager.LocationChanged += OnLocationChanged;
+
+
+        userRoleService.RolesChanged += UserRolesChanged;
+
+        // Verifica se o usuário atual é Admin
+        await CheckIfUserIsAdmin();
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        //       Console.WriteLine(" --IDENTITY-- "+user.Identity?.Name);
+        //       Console.WriteLine(user.Identity.IsAuthenticated);
+        //       Console.WriteLine(user.Identity.AuthenticationType);
+        //       Console.WriteLine(user.IsInRole("Admin"));
+        // Console.WriteLine(" --ROLES-- ");
+        foreach (var role in userRoleService.GetRoles())
+        {
+            Console.WriteLine(role);
+        }
+        Console.WriteLine(user.Identities.Count());
+        //Carrinho.OnChange += StateHasChanged;
+        //Console.WriteLine(userRoleService.IsAdmin());
+    }
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += OnLocationChanged;
+        Carrinho.OnChange += StateHasChanged;
+    }
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        showDropdown = false;
+        InvokeAsync(StateHasChanged);
+    }
+    private async Task CheckIfUserIsAdmin()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        isAdmin = user.IsInRole("Admin");
+        StateHasChanged();
+    }
+
+    // private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    // {
+    //     currentUrl = NavigationManager.ToBaseRelativePath(e.Location);
+    //     StateHasChanged();
+    // }
+    private void UserRolesChanged()
+    {
+        InvokeAsync(StateHasChanged); // força re-render quando roles mudam
+    }
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
+        userRoleService.RolesChanged -= UserRolesChanged;
+        Carrinho.OnChange -= StateHasChanged;
+    }
+
+
+}

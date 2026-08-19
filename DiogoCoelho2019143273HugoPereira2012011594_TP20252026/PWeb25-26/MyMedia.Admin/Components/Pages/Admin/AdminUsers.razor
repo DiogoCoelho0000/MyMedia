@@ -1,0 +1,89 @@
+﻿@page "/admin/users"
+@using Microsoft.AspNetCore.Identity
+@using MyMedia.Admin.Data
+<h3>Gestão de Utilizadores</h3>
+
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<IdentityRole> RoleManager
+
+@if (users is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-2">
+            Username
+        </div>
+        <div class="col-2">
+            Nome
+        </div>
+        <div class="col-2">
+            Apelido
+        </div>
+        <div class="col-1">
+            NIF
+        </div>
+        <div class="col-5">
+            Roles
+        </div>
+    </div>
+    @foreach (var user in users)
+    {
+        <div class="row">
+            <div class="col-2">
+                @user.Email
+            </div>
+            <div class="col-2">
+                @user.Nome
+            </div>
+            <div class="col-2">
+                @user.Apelido
+            </div>
+            <div class="col-1">
+                @user.NIF
+            </div>
+            <div class="col-5">
+                @if (userWithRoles.ContainsKey(user.Id))
+                {
+                    @foreach (var role in userWithRoles[user.Id])
+                    {
+                        <span class="badge bg-secondary">@role</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Sem roles</span>
+                }
+            </div>
+        </div>
+    }
+}
+
+@code {
+    string newRole = string.Empty;
+    string mensagem = string.Empty;
+    List<ApplicationUser>? users;
+    Dictionary<string, List<string>> userWithRoles = new();
+    List<IdentityRole>? roles;
+
+    protected async Task CarregarDados()
+    {
+        users = UserManager.Users.ToList();
+        userWithRoles = new Dictionary<string, List<string>>(); // Reinicializa o dicionário
+
+        foreach (var user in users)
+        {
+            var userRoles = await UserManager.GetRolesAsync(user);
+            userWithRoles[user.Id] = userRoles.ToList();
+        }
+
+        roles = RoleManager.Roles.ToList();
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarDados();
+    }
+}

@@ -1,0 +1,173 @@
+﻿@page "/produtos/fornecedor/create"
+@page "/produtos/fornecedor/edit/{ProdutoId:int}"
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Shared.Data.DTO.CategoriaDTO
+@using MyMedia.Shared.Data.DTO.CategoriaDTO.SubCategoria
+@using MyMedia.Shared.Data.DTO.ProdutoDTO
+@using MyMedia.Shared.Data.Enum
+@inject IProdutoService ProdutoService
+@inject ICategoriaService CategoriaService
+@inject ISubCategoriaService SubCategoriaService
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+
+<PageTitle>@(ProdutoId == 0 ? "Criar Produto" : "Editar Produto")</PageTitle>
+
+<h1>@(ProdutoId == 0 ? "Criar Produto" : "Editar Produto")</h1>
+
+<EditForm Model="produto" OnValidSubmit="SalvarProduto">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <InputText @bind-Value="produto.Nome" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <InputTextArea @bind-Value="produto.Descricao" class="form-control" rows="5" placeholder="Escreva a descrição do produto..." />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Preço</label>
+        <InputNumber @bind-Value="produto.PrecoBase" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <InputNumber @bind-Value="produto.Stock" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <select class="form-select" @onchange="OnCategoriaChange">
+            <option value="">Escolher...</option>
+            @foreach (var cat in categorias)
+            {
+                <option value="@cat.Id" selected="@(produto.CategoriaId == cat.Id)">@cat.Nome</option>
+            }
+        </select>
+    </div>
+    @if (subcategorias != null && subcategorias.Any())
+    {
+        <div class="mb-3">
+            <label class="form-label">Subcategoria</label>
+            <select class="form-select" @bind="produto.SubCategoriaId" @bind:event="onchange">
+                <option value="">Escolher...</option>
+                @foreach (var sub in subcategorias)
+                {
+                    <option value="@sub.Id">@sub.Nome</option>
+                }
+            </select>
+        </div>
+    }
+    <div class="mb-3">
+        <label class="form-label">Imagem</label>
+        <InputFile OnChange="OnInputFileChange" />
+        @if (produto.Imagem != null)
+        {
+            <img src="@GetImageSrc(produto.Imagem)" style="max-width:150px; margin-top:10px;" />
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Guardar</button>
+</EditForm>
+
+@code {
+    [Parameter] public int ProdutoId { get; set; }
+
+    private ProdutoCreateDTO produto = new();
+    private ProdutoDTO produtoDTO = new();
+    private List<CategoriaDTO> categorias = new();
+    private List<SubCategoriaDTO> subcategorias = new();
+
+    string token;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+        token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+        categorias = await CategoriaService.GetAll();
+        if (ProdutoId != 0)
+        {
+            produtoDTO = await ProdutoService.GetById(ProdutoId);
+            produto.Nome = produtoDTO.Nome;
+            produto.Descricao = produtoDTO.Descricao;
+            produto.PrecoBase = produtoDTO.PrecoBase;
+            produto.Stock = produtoDTO.Stock;
+            produto.CategoriaId = produtoDTO.CategoriaId;
+            produto.CategoriaNome = produtoDTO.CategoriaNome;
+            produto.Imagem = produtoDTO.Imagem;
+            produto.SubCategoriaId = produtoDTO.SubCategoriaId;
+
+            await AtualizarSubcategorias();
+        }
+        StateHasChanged();
+    }
+
+
+    private async Task OnCategoriaChange(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var catId))
+        {
+            produto.CategoriaId = catId;
+            await AtualizarSubcategorias();
+        }
+    }
+
+    private async Task AtualizarSubcategorias()
+    {
+        if (produto.CategoriaId != 0)
+        {
+            subcategorias = await SubCategoriaService.GetByCategoria(produto.CategoriaId, token);
+            produto.SubCategoriaId = null;
+        }
+        else
+        {
+            subcategorias.Clear();
+            produto.SubCategoriaId = null;
+        }
+    }
+
+    private async Task OnInputFileChange(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file != null)
+        {
+            using var stream = file.OpenReadStream(maxAllowedSize: 1024 * 1024 * 10);
+            using var ms = new MemoryStream();
+            await stream.CopyToAsync(ms);
+            produto.Imagem = ms.ToArray();
+        }
+    }
+
+    private async Task SalvarProduto()
+    {
+
+        var catSelecionada = categorias.FirstOrDefault(c => c.Id == produto.CategoriaId);
+        if (catSelecionada != null)
+            produto.CategoriaNome = catSelecionada.Nome;
+
+        //Todos os produtos criados e atualizados pelo fornecedor ficam com o estado Pendente
+        produto.Estado = EstadoProduto.Pendente;
+
+        if (ProdutoId == 0)
+        {
+            await ProdutoService.CreateFornecedor(produto, token);
+        }
+        else
+            await ProdutoService.Update(ProdutoId, produto, token);
+
+        NavigationManager.NavigateTo("/produtos/fornecedor/gerir");
+    }
+
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0)
+            return null;
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+}

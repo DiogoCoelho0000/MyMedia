@@ -1,0 +1,143 @@
+﻿@page "/perfil"
+@using MyMedia.Shared.Data.DTO.PerfilDTO
+@using MyMedia.Shared.Data.DTO.UtilizadorDTO
+@using System.Net.Http.Headers
+
+@inject IHttpClientFactory ClientFactory
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+
+<h3 class="mb-4">👤 Meu Perfil</h3>
+
+@if (modelo == null)
+{
+    <p>A carregar perfil...</p>
+}
+else
+{
+    <EditForm Model="modelo" OnValidSubmit="Guardar">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="card shadow p-4">
+            <h5 class="mb-3">Dados de Conta</h5>
+
+            <div class="row">
+@*                 <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    <InputText class="form-control" @bind-Value="modelo.UserName" />
+                </div> *@
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <InputText class="form-control" @bind-Value="modelo.Email" />
+                </div>
+            </div>
+
+            <hr />
+
+            <h5 class="mb-3">Dados Pessoais / Empresa</h5>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nome</label>
+                    <InputText class="form-control" @bind-Value="modelo.Nome" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Apelido</label>
+                    <InputText class="form-control" @bind-Value="modelo.Apelido" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">NIF</label>
+                    <InputNumber class="form-control" @bind-Value="modelo.NIF" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Localidade</label>
+                    <InputText class="form-control" @bind-Value="modelo.Localidade1" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Localidade</label>
+                    <InputText class="form-control" @bind-Value="modelo.Localidade2" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">País</label>
+                    <InputText class="form-control" @bind-Value="modelo.Pais" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Codigo Postal</label>
+                    <InputText class="form-control" @bind-Value="modelo.CodigoPostal" />
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label class="form-label">Rua</label>
+                    <InputText class="form-control" @bind-Value="modelo.Rua" />
+                </div>
+            </div>
+
+            <button class="btn btn-primary mt-3">
+                💾 Guardar Alterações
+            </button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(mensagem))
+        {
+            <div class="alert alert-success mt-3">@mensagem</div>
+        }
+    </EditForm>
+}
+@code {
+    PerfilUpdateDTO? modelo;
+    string? mensagem;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        var http = ClientFactory.CreateClient("api");
+        http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var perfil = await http.GetFromJsonAsync<PerfilDTO>("api/conta/perfil");
+
+        modelo = new PerfilUpdateDTO
+        {
+            Email = perfil.Email,
+            Nome = perfil.Nome,
+            Apelido = perfil.Apelido,
+            NIF = perfil.NIF,
+            Rua = perfil.Rua,
+            Localidade1 = perfil.Localidade1,
+            Localidade2 = perfil.Localidade2,
+            CodigoPostal = perfil.CodigoPostal,
+            Pais = perfil.Pais
+        };
+    }
+
+    async Task Guardar()
+    {
+        var token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+        var http = ClientFactory.CreateClient("api");
+        http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await http.PutAsJsonAsync("api/conta/perfil", modelo);
+
+        if (response.IsSuccessStatusCode)
+            mensagem = "Dados atualizados com sucesso ✔";
+    }
+}
+

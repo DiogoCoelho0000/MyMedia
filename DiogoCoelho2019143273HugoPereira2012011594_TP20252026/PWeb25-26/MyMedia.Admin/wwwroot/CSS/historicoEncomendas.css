@@ -1,0 +1,36 @@
+﻿.Expedida {
+    background-color: rgb(25, 135, 84);
+    border-radius: 4px;
+    padding: 5px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.Rejeitada {
+    background-color: rgb(220, 53, 69);
+    border-radius: 4px;
+    padding: 5px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.Pendente {
+    background-color: rgb(255, 193, 7);
+    border-radius: 4px;
+    padding: 5px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.Confirmada {
+    background-color: rgb(13, 202, 240);
+    border-radius: 4px;
+    padding: 5px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}

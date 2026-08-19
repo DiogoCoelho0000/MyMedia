@@ -1,0 +1,163 @@
+﻿@page "/categoria"
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Shared.Data.DTO.CategoriaDTO
+@using MyMedia.Shared.Data.DTO.CategoriaDTO.SubCategoria
+@inject NavigationManager NavigationManager
+@inject ICategoriaService CategoriaService
+@inject ISubCategoriaService SubCategoriaService
+@inject IJSRuntime JS
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Categorias</h3>
+    <button class="btn btn-success" @onclick="CriarCategoria">Nova Categoria</button>
+</div>
+
+<div class="table-responsive" style="overflow-y:auto;">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nome</th>
+                <th>Ordem</th>
+                <th>Imagem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var categoria in categorias)
+            {
+                <tr @onclick="() => ToggleSubCategorias(categoria.Id)" style="cursor:pointer;">
+                    <td>@categoria.Nome</td>
+                    <td>@categoria.Ordem</td>
+                    <td>
+                        <div class="d-flex justify-content-between align-items-center">
+                            @if (categoria.Imagem != null && categoria.Imagem.Length > 0)
+                            {
+                                <img src="@GetImageSrc(categoria.Imagem)" style="width:50px;height:50px;" />
+                            }
+                            @* <button class="btn btn-sm btn-success" @onclick:stopPropagation="true" @onclick="() => NovaSubCategoria(categoria.Id)">Nova Subcategoria</button> *@
+                            <div>
+                                <button class="btn btn-sm btn-success me-1" @onclick:stopPropagation="true" @onclick="() => NovaSubCategoria(categoria.Id)">Nova Subcategoria</button>
+                                <button class="btn btn-sm btn-warning" @onclick:stopPropagation="true" @onclick="() => EditarCategoria(categoria.Id)">Editar</button>
+                                <button class="btn btn-sm btn-danger me-1" @onclick:stopPropagation="true" @onclick="() => ApagarCategoria(categoria.Id)">🗑️</button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                @if (expandedCategoriaId == categoria.Id)
+                {
+                    <tr>
+                        <td colspan="4" class="p-0">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover align-middle mb-0">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Ordem</th>
+                                            <th>Imagem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var sub in subcategorias)
+                                        {
+                                            <tr>
+                                                <td>@sub.Nome</td>
+                                                <td>@sub.Ordem</td>
+                                                <td>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        @if (sub.Imagem != null && sub.Imagem.Length > 0)
+                                                        {
+                                                            <img src="@GetImageSrc(sub.Imagem)" style="width:50px;height:50px;" class="img-thumbnail" />
+                                                        }
+
+                                                        <div>
+                                                            <button class="btn btn-sm btn-warning" @onclick="() => EditarSub(sub.Id)">Editar</button>
+                                                            <button class="btn btn-sm btn-danger" @onclick="() => ApagarSub(sub.Id)">🗑️</button>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+@code {
+    List<CategoriaDTO> categorias = new();
+    List<SubCategoriaDTO> subcategorias = new();
+    int expandedCategoriaId = 0;
+    string token = "";
+
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+    //     categorias = await CategoriaService.GetAll();
+    // }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+        token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+        categorias = await CategoriaService.GetAll();
+        StateHasChanged();
+    }
+    private void CriarCategoria()
+    {
+        NavigationManager.NavigateTo("/categoria/create");
+    }
+    private void EditarCategoria(int categoriaID)
+    {
+        NavigationManager.NavigateTo($"/categoria/edit/{categoriaID}");
+    }
+    private async Task ApagarCategoria(int categoriaID)
+    {
+        await CategoriaService.DeleteCategoria(categoriaID, token);
+        StateHasChanged();
+    }
+    private void NovaSubCategoria(int categoriaID)
+    {
+        NavigationManager.NavigateTo($"/categorias/{categoriaID}/subcategorias");
+    }
+
+    private void EditarSub(int subId)
+    {
+        NavigationManager.NavigateTo($"/subcategoria/edit/{subId}");
+    }
+
+    private async Task ApagarSub(int subId)
+    {
+        
+        await SubCategoriaService.Delete(subId);
+        // atualizar lista
+        subcategorias = await SubCategoriaService.GetByCategoria(expandedCategoriaId, token);
+        StateHasChanged();
+        
+    }
+    private async Task ToggleSubCategorias(int categoriaId)
+    {
+        if (expandedCategoriaId == categoriaId)
+        {
+            expandedCategoriaId = 0; // fechar
+        }
+        else
+        {
+            expandedCategoriaId = categoriaId;
+            subcategorias = await SubCategoriaService.GetByCategoria(categoriaId, token);
+        }
+    }
+
+    private string? GetImageSrc(byte[]? image)
+    {
+        if (image == null || image.Length == 0)
+            return null; // ou devolve URL de um ícone padrão
+        return $"data:image/png;base64,{Convert.ToBase64String(image)}";
+    }
+
+}

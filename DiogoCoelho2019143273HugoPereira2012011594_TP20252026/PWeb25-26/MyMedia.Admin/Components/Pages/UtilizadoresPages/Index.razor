@@ -1,0 +1,193 @@
+﻿@page "/users"
+@using Microsoft.JSInterop
+@using MyMedia.Admin.Interfaces
+@using MyMedia.Admin.Services
+@using MyMedia.Shared.Data.DTO.UtilizadorDTO
+@using System.Security.Claims
+@inject IUserService UserService
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IJSRuntime JS
+<h3>Lista de Utilizadores</h3>
+
+@if (users == null)
+{
+    <p><em>Carregando...</em></p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Email</th>
+                    <th>Nome</th>
+                    <th>Apelido</th>
+                    <th>NIF</th>
+                    <th>Rua</th>
+                    <th>Localidade1</th>
+                    <th>Localidade2</th>
+                    <th>Pais</th>
+                    <th>Roles</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in users)
+                {
+                    <tr>
+                        <td>@u.Email</td>
+                        <td>@u.Nome</td>
+                        <td>@u.Apelido</td>
+                        <td>@u.NIF</td>
+                        <td>@u.Rua</td>
+                        <td>@u.Localidade1</td>
+                        <td>@u.Localidade2</td>
+                        <td>@u.Pais</td>
+                        <td>@string.Join(", ", u.Roles)</td>
+                        <td>
+                            @if (!u.Roles.Contains("Admin") &&
+                                u.Id != currentUserId && (IsAdmin || IsFuncionario))
+                            {
+                                <div class="position-relative d-inline-block">
+                                    <button class="btn btn-sm btn-primary me-1"
+                                            @onclick="() => ToggleDropdown(u.Id)">
+                                        Gerir roles
+                                    </button>
+
+                                    @if (openDropdownUserId == u.Id)
+                                    {
+                                        <div class="position-relative bg-white border p-2 shadow" style="top:100%; left:0; width:100%; max-height:150px; overflow-y:auto; z-index:100;">
+                                            @foreach (var role in allRoles)
+                                            {
+                                                @if (u.Id != currentUserId)
+                                                {
+                                                    
+                                                    bool canManageRole =
+                                                    role == "Funcionario"
+                                                    ? IsAdmin
+                                                    : IsAdmin || IsFuncionario;
+
+                                                    if (!canManageRole)
+                                                        continue;
+                                                
+                                                        <div class="form-check">
+                                                            <input class="form-check-input"
+                                                                   type="checkbox"
+                                                                   checked="@u.Roles.Contains(role)"
+                                                                   @onchange="(e) => OnRoleChanged(u, role, (bool)e.Value!)" />
+                                                            <label class="form-check-label">@role</label>
+                                                        </div>
+                                                }
+
+                                            }
+                                        </div>
+                                    }
+                                    @if ((IsAdmin || IsFuncionario)
+                                                            && u.Id != currentUserId
+                                                            && (u.Roles.Contains("Cliente") || u.Roles.Contains("Fornecedor")))
+                                    {
+                                        <button class="btn btn-@(u.Ativo ? "danger" : "success") btn-sm me-1"
+                                                @onclick="() => Ativar(u.Id)">
+                                            @(u.Ativo ? "Desativar" : "Ativar")
+                                        </button>
+                                    }
+                                    @* <button class="btn btn-@(u.Ativo ? "danger" : "success") btn-sm me-1"
+                                            @onclick="() => Ativar(u.Id)">
+                                        @(u.Ativo ? "Desativar" : "Ativar")
+                                    </button> *@
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    List<UserDTO> users = new();
+    string? openDropdownUserId;
+    private HttpClient client;
+    string? token;
+    string? currentUserId;
+    bool IsAdmin;
+    bool IsFuncionario;
+    List<string> allRoles = new()
+    {
+        "Funcionario",
+        "Fornecedor",
+        "Cliente"
+    };
+  //   protected override async Task OnInitializedAsync()
+  //   {
+  //       token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+  //       users = await UserService.GetAll(token);
+
+  //       var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+  //       var user = authState.User;
+
+  //       IsAdmin = user.IsInRole("Admin");
+  //       IsFuncionario = user.IsInRole("Funcionario");
+
+		// Console.WriteLine($"IsAdmin: {IsAdmin}, IsFuncionario: {IsFuncionario}");
+
+  //       currentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value
+  //                    ?? user.FindFirst("sub")?.Value;
+
+  //       Console.WriteLine(currentUserId);
+  //   }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+        users = await UserService.GetAll(token);
+
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        IsAdmin = user.IsInRole("Admin");
+        IsFuncionario = user.IsInRole("Funcionario");
+
+        currentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                     ?? user.FindFirst("sub")?.Value;
+
+        StateHasChanged();
+    }
+    void ToggleDropdown(string userId)
+    {
+        openDropdownUserId = openDropdownUserId == userId ? null : userId;
+    }
+
+    async Task OnRoleChanged(UserDTO user, string role, bool isChecked)
+    {
+        
+
+        if (isChecked)
+        {
+            await UserService.AddRole(user.Id, role, token);
+            if (!user.Roles.Contains(role))
+                user.Roles.Add(role);
+        }
+        else
+        {
+            await UserService.RemoveRole(user.Id, role, token);
+            if (user.Roles.Contains(role))
+                user.Roles.Remove(role);
+        }
+
+        // fecha o dropdown
+        openDropdownUserId = null;
+    }
+    async Task Ativar(string userID)
+    {
+        await UserService.AtivarUser(userID, token);
+		users = await UserService.GetAll(token);
+            
+    }
+}

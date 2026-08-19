@@ -1,0 +1,112 @@
+﻿@page "/login"
+@using MyMedia.Shared.Data.DTO.AutenticacaoDTO
+@using System.ComponentModel.DataAnnotations
+@using MyMedia.Frontend.Data
+
+@inject NavigationManager Nav
+@inject CustomAuthenticationStateProvider CustomAuthProvider
+@inject IHttpClientFactory ClientFactory
+<PageTitle>Login</PageTitle>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">
+                @errorMessage
+            </div>
+        }
+
+        <EditForm Model="Input" OnValidSubmit="LoginUser">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" />
+
+            <div class="mb-3">
+                <label>Email</label>
+                <InputText @bind-Value="Input.Email" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <InputText @bind-Value="Input.Password"
+                           type="password"
+                           class="form-control" />
+            </div>
+
+            <button class="btn btn-primary w-100">
+                Entrar
+            </button>
+        </EditForm>
+
+    </div>
+</div>
+
+
+@code {
+    string? errorMessage;
+
+    InputModel Input { get; set; } = new();
+
+    HttpClient Http => ClientFactory.CreateClient("api");
+
+    async Task LoginUser()
+    {
+        errorMessage = null;
+
+        var response = await Http.PostAsJsonAsync(
+            "api/auth/login",
+            new
+            {
+                Email = Input.Email,
+                Password = Input.Password
+            });
+
+        if (!response.IsSuccessStatusCode)
+        {
+            errorMessage = "Credenciais inválidas";
+            return;
+        }
+
+        var result = await response.Content
+            .ReadFromJsonAsync<AuthResponseDTO>();
+
+        if (result == null)
+        {
+            errorMessage = "Erro inesperado";
+            return;
+        }
+
+
+        await SecureStorage.SetAsync("token", result.Token);
+
+
+        //System.Diagnostics.Debug.WriteLine(result.Token);
+
+        await CustomAuthProvider.MarkUserAsAuthenticated(result.Token);
+
+        if (result.Role.Contains("Admin") || result.Role.Contains("Funcionario"))
+        {
+            //System.Diagnostics.Debug.WriteLine("AQUI RESULT1:");
+            errorMessage = "Utilizadores Adim e Funcionário devem usar a Aplicação Admin.";
+            //System.Diagnostics.Debug.WriteLine("AQUI RESULT2:");
+            SecureStorage.Remove("token");
+            //await SecureStorage.SetAsync("token", string.Empty);
+            //System.Diagnostics.Debug.WriteLine("AQUI RESULT2: "+ result.Token);
+            await CustomAuthProvider.MarkUserAsLoggedOut();
+
+            return;
+        }
+
+        Nav.NavigateTo("/");
+    }
+
+    class InputModel
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = "";
+
+        [Required]
+        public string Password { get; set; } = "";
+    }
+}

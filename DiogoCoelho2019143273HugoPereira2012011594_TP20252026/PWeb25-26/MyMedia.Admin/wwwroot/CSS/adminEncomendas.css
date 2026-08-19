@@ -1,0 +1,20 @@
+﻿.moradaAdminContainer {
+    padding-left: 6.3em;
+}
+.moradaAdmin {
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: 5px 5px;
+    padding: 0.5em;
+    width: fit-content;
+}
+.itenEncomenda {
+    list-style-type: none;
+    
+}
+.itenEncomendaContainer {
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: 5px 5px;
+    margin-left: 6.3em;
+    padding: 0.5em;
+    width: fit-content;
+}

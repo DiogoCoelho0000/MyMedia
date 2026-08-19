@@ -1,0 +1,97 @@
+﻿@page "/admin/roles"
+@using Microsoft.AspNetCore.Identity
+
+@using MyMedia.Admin.Data
+<h3>Gestão de Roles</h3>
+
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<IdentityRole> RoleManager
+
+<h4> Lista</h4>
+<!-- Lista de Roles que existem-->
+<!-- Formulario para criar Roles-->
+@if (roles is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+
+        @foreach (var role in roles)
+        {
+
+            <div class="col-8">
+                @role.Name
+            </div>
+            <div class="col-4">
+                <button class="btn btn-primary">Edit</button>
+                <button class="btn btn-danger">Delete</button>
+            </div>
+
+
+        }
+
+    </div>
+}
+<div class="row card mt-4">
+    <h5 class="card-title">Criar nova Role</h5>
+    <div class="card-body">
+        <div class="mb-3">
+            <label for="newRole" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="newRole" @bind="newRole" placeholder="Escreva o nome da Role" />
+        </div>
+        <div class="mb-3">
+            <input type="button" class="btn btn-info " @onclick="CriarRole" value="Criar" />
+        </div>
+        <div>
+            @mensagem
+        </div>
+    </div>
+
+</div>
+
+
+@code {
+
+    string newRole = string.Empty;
+    string mensagem = string.Empty;
+    List<IdentityRole>? roles;
+
+    protected async Task CarregarDados()
+    {
+        roles = RoleManager.Roles.ToList();
+
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        base.OnInitialized();
+
+        await CarregarDados();
+    }
+
+    protected async Task CriarRole()
+    {
+        if (!string.IsNullOrWhiteSpace(newRole))
+        {
+            if (!await RoleManager.RoleExistsAsync(newRole))
+            {
+                var role = new IdentityRole(newRole);
+                await RoleManager.CreateAsync(role);
+                // roles = RoleManager.Roles.ToList();
+                await CarregarDados();
+                mensagem = $"Role {newRole} criada com sucesso.";
+            }
+            else
+            {
+                mensagem = $"Role {newRole} já existe.";
+            }
+        }
+
+        else
+        {
+            mensagem = "O nome da Role não pode estar vazio.";
+        }
+    }
+}

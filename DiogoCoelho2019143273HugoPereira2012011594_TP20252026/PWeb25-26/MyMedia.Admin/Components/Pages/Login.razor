@@ -1,0 +1,129 @@
+﻿@page "/login"
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@using MyMedia.Admin.Data
+@using MyMedia.Admin.Services
+@using MyMedia.Shared.Data.DTO.AutenticacaoDTO
+@using System.ComponentModel.DataAnnotations
+
+@inject UserRoleService userRoleService
+@inject IHttpClientFactory ClientFactory
+@inject ProtectedLocalStorage Local
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject CustomAuthenticationStateProvider CustomAuthProvider
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>Log in</PageTitle>
+<div class="row">
+    <div class="col-md-4">
+        <section>
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show mt-3">
+                    @errorMessage
+
+                </div>
+            }
+            <EditForm Model="Input" method="post" OnValidSubmit="LoginUser" FormName="login">
+                <DataAnnotationsValidator />
+                <h2>Use a local account to log in.</h2>
+                <hr />
+                <ValidationSummary class="text-danger" role="alert" />
+                <div class="form-floating mb-3">
+                    <InputText @bind-Value="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label for="email" class="form-label">Email</label>
+                    <ValidationMessage For="() => Input.Email" class="text-danger" />
+                </div>
+                <div class="form-floating mb-3">
+                    <InputText type="password" @bind-Value="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                    <label for="password" class="form-label">Password</label>
+                    <ValidationMessage For="() => Input.Password" class="text-danger" />
+                </div>
+                @* <div class="checkbox mb-3">
+                    <label class="form-label">
+                        <InputCheckbox @bind-Value="Input.RememberMe" class="darker-border-checkbox form-check-input" />
+                        Remember me
+                    </label>
+                </div> *@
+                <div>
+                    <button type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+                </div>
+
+            </EditForm>
+        </section>
+    </div>
+</div>
+
+
+@code {
+    // string email = "";
+    // string password = "";
+    string? errorMessage;
+
+    [SupplyParameterFromForm]
+    private InputModel Input { get; set; } = new();
+
+    HttpClient Http => ClientFactory.CreateClient("api");
+
+
+    async Task LoginUser()
+    {
+        var existingToken = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+        //Console.WriteLine("Existing token: " + existingToken.Value);
+        if (existingToken is not null)
+        {
+            await Local.DeleteAsync("token");
+        }
+
+
+        var response = await Http.PostAsJsonAsync(
+            "api/auth/login",
+            new { Email = Input.Email, Password = Input.Password });
+
+        if (!response.IsSuccessStatusCode)
+        {
+            errorMessage = await response.Content.ReadAsStringAsync();
+            return;
+        }
+
+        var result = await response.Content.ReadFromJsonAsync<AuthResponseDTO>();
+
+        // await JS.InvokeVoidAsync("localStorage.setItem", "token", result!.Token);
+        // userRoleService.SetRoles(result!.Role);
+        // Nav.NavigateTo("/", true);
+        await JS.InvokeVoidAsync("localStorage.setItem", "token", result!.Token);
+
+        await CustomAuthProvider.MarkUserAsAuthenticated(result.Token);
+
+        if (result.Role.Contains("Fornecedor") || result.Role.Contains("Cliente"))
+        {
+            errorMessage = "Utilizadores Fornecedor e Cliente devem usar a Aplicação Frontend.";
+
+            await Local.DeleteAsync("token");
+
+            userRoleService.Dispose();
+
+            CustomAuthProvider.MarkUserAsLoggedOut();
+
+            return;
+        }
+
+        //await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        //userRoleService.OnRolesChanged();
+
+        Nav.NavigateTo("/", true);
+    }
+    private sealed class InputModel
+    {
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = "";
+
+        [Required]
+        [DataType(DataType.Password)]
+        public string Password { get; set; } = "";
+
+        [Display(Name = "Remember me?")]
+        public bool RememberMe { get; set; }
+    }
+}

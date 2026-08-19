@@ -1,0 +1,51 @@
+﻿
+.descricao-gestao-nome {
+    max-width: 5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+td.descricao-gestao-produto {
+    max-width: 8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.erroMensagem {
+    position: fixed;
+    top: 90%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: erromensagem 2s forwards
+}
+@keyframes erromensagem{
+    0% {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/*position: fixed;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background-color: rgba(0,0,0,0.8);
+color: white;
+padding: 20px 40px;
+border-radius: 10px;
+z-index: 9999;*/ /* por cima de tudo */
+/*font-size: 1.2rem;
+text-align: center;
+box-shadow: 0 0 10px black;*/

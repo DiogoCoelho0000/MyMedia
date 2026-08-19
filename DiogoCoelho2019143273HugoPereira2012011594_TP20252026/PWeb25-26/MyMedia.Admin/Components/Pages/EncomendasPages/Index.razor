@@ -1,0 +1,105 @@
+﻿@page "/minhas-encomendas"
+@using MyMedia.Shared.Data.DTO.EncomendaDTO
+@using System.Net.Http.Headers
+@using MyMedia.Shared.Data.DTO.UtilizadorDTO
+
+@inject IHttpClientFactory ClientFactory
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+<link rel="stylesheet" href="/CSS/historicoEncomendas.css" />
+<h3>Histórico de Encomendas</h3>
+
+@if (encomendas == null)
+{
+    <p>A carregar histórico...</p>
+}
+else if (!encomendas.Any())
+{
+    <p>Não existem encomendas registadas.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Data</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Método de Pagamento</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in encomendas)
+                {
+                    <tr @onclick="() => ToggleExpand(e)" style="cursor:pointer">
+                        <td>@e.Id</td>
+                        <td>@e.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><span class="@e.Estado">@e.Estado</span></td>
+                        <td>@e.Total.ToString("C")</td>
+                        <td>@e.MetodoPagamento</td>
+                    </tr>
+
+                    @if (expandedEncomenda == e)
+                    {
+                        <tr class="table-light">
+                            <td colspan="5">
+                                <strong>Morada de Entrega:</strong><br />
+                                <p>@e.Rua</p>
+                                <p>@e.CodigoPostal @e.Localidade1 @e.Localidade2</p>
+                                <p>@e.Pais</p>
+                                <hr />
+                                <strong>Itens da Encomenda:</strong>
+                                <ul>
+                                    @foreach (var item in e.Itens)
+                                    {
+                                        <li>@item.ProdutoNome — @item.Quantidade x @item.PrecoUnitario.ToString("C") = @item.TotalLinha.ToString("C")</li>
+                                    }
+                                </ul>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    List<EncomendaDTO>? encomendas;
+    EncomendaDTO? expandedEncomenda; // variável local para controlar expandir
+
+    protected override async Task OnInitializedAsync()
+    {
+        var token = await JS.InvokeAsync<string>("localStorage.getItem", "token");
+
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            Nav.NavigateTo("/login");
+            return;
+        }
+
+        var http = ClientFactory.CreateClient("api");
+        http.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
+
+        try
+        {
+            encomendas = await http.GetFromJsonAsync<List<EncomendaDTO>>("api/encomendas/minhas");
+        }
+        catch
+        {
+            encomendas = new List<EncomendaDTO>();
+        }
+    }
+
+    void ToggleExpand(EncomendaDTO e)
+    {
+        if (expandedEncomenda == e)
+            expandedEncomenda = null; // colapsa se clicado de novo
+        else
+            expandedEncomenda = e; // expande esta encomenda
+    }
+}
+
